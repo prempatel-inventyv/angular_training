@@ -1,0 +1,24 @@
+<table border="2">
+  <tr *ngFor="let e of emp.employee; let i = index">
+    <td *ngIf="i !== emp.editIndex">{{ e.id }}</td>
+    <td *ngIf="i === emp.editIndex">
+      <input type="number" [(ngModel)]="emp.id" />
+    </td>
+
+    <td *ngIf="i !== emp.editIndex">
+      {{ e.name }}
+    </td>
+
+    <td *ngIf="i === emp.editIndex">
+      <input type="text" [(ngModel)]="emp.name" />
+    </td>
+
+    <td>
+      <button *ngIf="i === emp.editIndex" (click)="emp.update()">Update</button>
+
+      <button *ngIf="i !== emp.editIndex" (click)="emp.editEmp(i)">Edit</button>
+
+      <button (click)="emp.removeEmp(i)">Remove</button>
+    </td>
+  </tr>
+</table>

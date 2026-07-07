@@ -1,0 +1,50 @@
+<h1>
+  {{ a }}
+</h1>
+
+<!-- <butt > -->
+<img [src]="img" [hidden]="hidden" alt="raja-rokad" height="400px" />
+<!-- </butt> -->
+
+<button (click)="handleImage()" [hidden]="hidden">Hide Image</button>
+<button (click)="handleImage()" [hidden]="show">Show Image</button>
+
+<br /><br />
+<button [disabled]="isDisabled">Submit</button>
+
+<button (click)="toggeleButton()">Toggele</button>
+<br /><br />
+{{ currentValue }}
+<br /><br />
+<button (click)="increament()">Increament</button>
+<br /><br />
+<button (click)="decrement()">Decrement</button>
+
+<table border="1">
+  <tr>
+    <th>Employee</th>
+    <th>Id</th>
+    <td>Delete</td>
+  </tr>
+
+  <tr *ngFor="let emp of employee">
+    <td>{{ emp.name }}</td>
+    <td>{{ emp.id }}</td>
+    <td (click)="removeEmp(emp.id)">Remove</td>
+  </tr>
+</table>
+<br /><br />
+<label>Name:</label>
+<input type="text" [(ngModel)]="newName" />
+
+<br /><br />
+
+<label>Id:</label>
+<input type="number" [(ngModel)]="newId" />
+
+<br /><br />
+
+<button (click)="addEmployee()">Add Employee</button>
+
+<br /><br />
+
