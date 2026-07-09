@@ -1,0 +1,12 @@
+<table border="1">
+  <tr>
+    <td>ID</td>
+    <td>Name</td>
+    <td>Action</td>
+  </tr>
+  <tr *ngFor="let emp of emp | async">
+    <td>{{ emp.id }}</td>
+    <td>{{ emp.name }}</td>
+    <td><button (click)="deleteEmployee(emp.id)">Delete</button></td>
+  </tr>
+</table>
