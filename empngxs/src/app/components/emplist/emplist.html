@@ -3,10 +3,24 @@
     <td>ID</td>
     <td>Name</td>
     <td>Action</td>
+    <td>Edit</td>
   </tr>
-  <tr *ngFor="let emp of emp | async">
-    <td>{{ emp.id }}</td>
-    <td>{{ emp.name }}</td>
+  <tr *ngFor="let emp of emp | async; let i = index">
+    <td *ngIf="editIndex !== i">{{ emp.id }}</td>
+    <td *ngIf="editIndex === i">
+      <input type="number" [(ngModel)]="editId" />
+    </td>
+    <td *ngIf="editIndex !== i">{{ emp.name }}</td>
+
+    <td *ngIf="editIndex === i">
+      <input type="text" [(ngModel)]="editName" />
+    </td>
     <td><button (click)="deleteEmployee(emp.id)">Delete</button></td>
+    <td *ngIf="editIndex !== i"><button (click)="editEmp(i)">Edit</button></td>
+    <td *ngIf="editIndex == i"><button (click)="saveEmp()">Save</button></td>
   </tr>
 </table>
+
+Name : <input type="text" [(ngModel)]="name" /> id : <input type="number" [(ngModel)]="id" />
+
+<button (click)="addEmp()">Add Employee</button>
