@@ -13,8 +13,10 @@ import { CommonModule } from '@angular/common';
 })
 export class Counter {
   counter: Observable<number>;
+  c!: number;
   constructor(private store: Store) {
     this.counter = this.store.select(CounterState.getCount);
+    this.counter.subscribe((value) => (this.c = value));
   }
   increment() {
     this.store.dispatch(new Increment());
